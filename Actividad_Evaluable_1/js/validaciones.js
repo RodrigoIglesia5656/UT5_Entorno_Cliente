@@ -1,74 +1,52 @@
 import { LETRAS_DNI } from "./datos.js";
-gggggggggggggggggggggggggggg
 
-//Validamos la matricula
-export const validarMatricula = (matricula) => {
-  const regexMatricula = /^[0-9]{4}[BCDFGHJKLMNPQRSTVWXYZ]{3}$/;
-  return regexMatricula.test(matricula);
-};
+export function validarMatricula(matricula) {
+  const regex = /^[0-9]{4}[BCDFGHJKLMNPQRSTVWXYZ]{3}$/;
+  return regex.test(matricula);
+}
 
-// Validamos si los km son numero positivo
 export function validarKilometros(km) {
-  const valorLimpio = String(km).trim();
-  const numero = Number(valorLimpio);
-
-  if (valorLimpio === "" || isNaN(numero) || numero < 0) {
+  if (km.trim() === "" || isNaN(Number(km)) || Number(km) < 0) {
     return false;
   }
   return true;
-};
+}
 
-// Validamos el año (entre 1950 y el año actual)
-export const validarAnio = (anio) => {
+export function validarAnio(anio) {
   const anioActual = new Date().getFullYear();
-  const valorLimpio = String(anio).trim();
-  const numero = Number(valorLimpio);
+  const num = Number(anio);
 
-  if (valorLimpio === "" || isNaN(numero)) {
+  if (anio.trim() === "" || isNaN(num) || num % 1 !== 0) {
     return false;
   }
-
-  //Comprobamos que no haya decimales
-  if (numero % 1 !== 0) {
-    return false;
-  }
-  if (numero < 1950 || numero > anioActual) {
+  if (num < 1950 || num > anioActual) {
     return false;
   }
   return true;
-};
+}
 
-// Calculamos la letra del DNI
-export const calcularLetraDNI = (numeroDNI) => {
-  const resto = Number(numeroDNI) % 23;
-  return LETRAS_DNI.charAt(resto);
-};
+export function calcularLetraDNI(numero) {
+  const resto = Number(numero) % 23;
+  return LETRAS_DNI[resto];
+}
 
-//Comprobamos el formato y la letra del DNI
-export const validarDNI = (dni) => {
-  const regexDNI = /^\d{8}[A-Za-z]$/;
-  if (!regexDNI.test(dni)) {
+export function validarDNI(dni) {
+  const regex = /^[0-9]{8}[A-Za-z]$/;
+  if (!regex.test(dni)) {
     return false;
   }
-  //Aqui vamos a juntar los 8 primeros numeros con el bulce for
-  // y luego cogeremos la letra de la posición 8
-  let numero = "";
+
+  let numeros = "";
   for (let i = 0; i < 8; i++) {
-    numero = numero + dni[i];
+    numeros = numeros + dni[i];
   }
-  const letraIntroducida = dni[8].toUpperCase();
-  const letraCalculada = calcularLetraDNI(numero);
 
-  if (letraIntroducida !== letraCalculada) {
-    return false;
-  }
-  return true;
-};
+  const letraUsuario = dni[8].toUpperCase();
+  const letraReal = calcularLetraDNI(numeros);
 
-// Comprobamos que el campo Obligatorio sea rellenado
-export function validarCampoObligatorio(valor) {
-  if (String(valor).trim() === "") {
-    return false;
-  }
-  return true;
-};
+  return letraUsuario === letraReal;
+}
+
+export function validarVacio(valor) {
+  return valor.trim() !== "";
+}

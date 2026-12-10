@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ejercicio 1</title>
+        <link rel="stylesheet" href="estilo-ejercicios.css">
+    </head>
+    <body>
+        <div id="ejercicio-contenedor">
+            <form id="form-coche" novalidate>
+                <div>
+                    <label for="matricula">Matrícula:</label>
+                    <input type="text" id="matricula" name="matricula" placeholder="1234ABC" maxlength="7" required>
+                    <span class="mensaje-error" id="error-matricula"></span>
+                </div>
+                <div>
+                    <label for="marca">Marca:</label>
+                    <select id="marca" name="marca" required>
+                        <option value="">-- Selecciona una marca --</option>
+                        <option value="Seat">Seat</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Renault">Renault</option>
+                    </select>
+                    <span class="mensaje-error" id="error-marca"></span>
+                </div>
+                <div>
+                    <label for="modelo">Modelo:</label>
+                    <select id="modelo" name="modelo" disabled required>
+                        <option value="">-- Selecciona primero una marca --</option>
+                    </select>
+                    <span class="mensaje-error" id="error-modelo"></span>
+                </div>
+                <div>
+                    <label for="color">Color:</label>
+                    <input type="text" id="color" name="color" required>
+                    <span class="mensaje-error" id="error-color"></span>
+                </div>
+                <div>
+                    <label for="anio">Año de fabricación:</label>
+                    <input type="number" id="anio" name="anio" min="1950" max="2026" required>
+                    <span class="mensaje-error" id="error-anio"></span>
+                </div>
+                <div>
+                    <label for="kilometros">Kilómetros:</label>
+                    <input type="number" id="kilometros" name="kilometros" min="0" required>
+                    <span class="mensaje-error" id="error-kilometros"></span>
+                </div>
+                <div>
+                    <label for="dni">DNI del propietario:</label>
+                    <input type="text" id="dni" name="dni" placeholder="12345678Z" maxlength="9" required>
+                    <span class="mensaje-error" id="error-dni"></span>
+                </div>
+                <button type="submit">Registrar Coche</button>
+            </form>
+            <div id="lista-coches"></div>
+            <div id="estadisticas">
+                <h2>Estadísticas</h2>
+                <div class="controles-estadisticas">
+                    <button type="button" id="btn-total">Mostrar total de coches</button>
+                    <button type="button" id="btn-max-km">Mostrar coche con más km</button>
+                    <button type="button" id="btn-agrupar">Mostrar coches agrupados por marca</button>
+                </div>
+                    <div id="info-total" class="panel-estadistica oculto"></div>
+                    <div id="info-max-km" class="panel-estadistica oculto"></div>
+                    <div id="info-agrupados" class="panel-estadistica oculto"></div>
+            </div>
+        </div>
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>

@@ -19,7 +19,7 @@ const infoTotal = document.getElementById("info-total");
 const infoMaxKm = document.getElementById("info-max-km");
 const infoAgrupados = document.getElementById("info-agrupados");
 
-// Validaciones individuales
+// Funciones de validación de cada campo
 function checkMatricula() {
   let ok = validarMatricula(matricula.value);
   mostrarValidacion(matricula, document.getElementById("error-matricula"), ok, "4 números y 3 consonantes mayúsculas (ej. 1234BCD)");
@@ -62,23 +62,9 @@ function checkDni() {
   return ok;
 }
 
-// Eventos en tiempo real
-matricula.addEventListener("input", checkMatricula);
-color.addEventListener("input", checkColor);
-anio.addEventListener("input", checkAnio);
-kilometros.addEventListener("input", checkKm);
-dni.addEventListener("input", checkDni);
-modelo.addEventListener("change", checkModelo);
-
-marca.addEventListener("change", function () {
-  checkMarca();
-  cargarModelos(marca.value, modelo);
-  document.getElementById("error-modelo").innerHTML = "";
-});
-
-// Envío del formulario
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
+// Función para registrar el coche al enviar el formulario
+function registrarCoche(recarga) {
+  recarga.preventDefault();
 
   let v1 = checkMatricula();
   let v2 = checkMarca();
@@ -103,30 +89,46 @@ form.addEventListener("submit", function (e) {
   );
 
   coches.push(nuevoCoche);
-  mostrarCoches(coches, document.getElementById("lista-coches"));
-  actualizarEstadisticas(coches, infoTotal, infoMaxKm, infoAgrupados);
-
-  // Limpiar formulario y quitar colores verde/rojo
+  mostrarCoches(coches);
+  actualizarEstadisticas(coches);
+  
   form.reset();
-  cargarModelos("", modelo);
+  cargarModelos();
   let campos = [matricula, marca, modelo, color, anio, kilometros, dni];
   for (let i = 0; i < campos.length; i++) {
     campos[i].classList.remove("valido", "invalido");
   }
-});
+}
 
-// Botones de estadísticas
-btnTotal.addEventListener("click", function () {
-  actualizarEstadisticas(coches, infoTotal, infoMaxKm, infoAgrupados);
+// Funciones para los botones de estadísticas
+function verTotal() {
+  actualizarEstadisticas(coches);
   cambiarVisibilidad(infoTotal, btnTotal, "Mostrar total de coches", "Ocultar total de coches");
-});
+}
 
-btnMaxKm.addEventListener("click", function () {
-  actualizarEstadisticas(coches, infoTotal, infoMaxKm, infoAgrupados);
+function verMaxKm() {
+  actualizarEstadisticas(coches);
   cambiarVisibilidad(infoMaxKm, btnMaxKm, "Mostrar coche con más km", "Ocultar coche con más km");
-});
+}
 
-btnAgrupar.addEventListener("click", function () {
-  actualizarEstadisticas(coches, infoTotal, infoMaxKm, infoAgrupados);
+function verAgrupados() {
+  actualizarEstadisticas(coches);
   cambiarVisibilidad(infoAgrupados, btnAgrupar, "Mostrar coches agrupados por marca", "Ocultar coches agrupados por marca");
-});
+}
+
+// Asignación de eventos (todos con funciones con nombre)
+matricula.addEventListener("input", checkMatricula);
+color.addEventListener("input", checkColor);
+anio.addEventListener("input", checkAnio);
+kilometros.addEventListener("input", checkKm);
+dni.addEventListener("input", checkDni);
+
+marca.addEventListener("change", checkMarca);
+marca.addEventListener("change", cargarModelos);
+modelo.addEventListener("change", checkModelo);
+
+form.addEventListener("submit", registrarCoche);
+
+btnTotal.addEventListener("click", verTotal);
+btnMaxKm.addEventListener("click", verMaxKm);
+btnAgrupar.addEventListener("click", verAgrupados);

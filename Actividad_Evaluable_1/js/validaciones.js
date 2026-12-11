@@ -35,7 +35,7 @@ export function validarDNI(dni) {
   if (!regex.test(dni)) {
     return false;
   }
-
+  
   let numeros = "";
   for (let i = 0; i < 8; i++) {
     numeros = numeros + dni[i];

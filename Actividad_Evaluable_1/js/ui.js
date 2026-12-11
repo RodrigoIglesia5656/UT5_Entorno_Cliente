@@ -1,21 +1,22 @@
-import { Seat, Toyota, Renault } from "./data.js";
+import { Seat, Toyota, Renault } from "./datos.js";
 
-// Aplica la clase verde o roja del CSS y muestra el error
-export function mostrarValidacion(campo, spanError, esValido, mensaje) {
+// Pinta el fondo de verde o rojo y muestra el error si es necesario
+export function mostrarValidacion(campo, mensajeError, esValido, mensaje) {
   if (esValido) {
     campo.classList.remove("invalido");
     campo.classList.add("valido");
-    spanError.innerHTML = "";
+    mensajeError.innerHTML = "";
   } else {
     campo.classList.remove("valido");
     campo.classList.add("invalido");
-    spanError.innerHTML = mensaje;
+    mensajeError.innerHTML = mensaje;
   }
 }
 
-// Carga los modelos en el select creando elementos <option>
-export function cargarModelos(marca) {
+export function cargarModelos() {
+  const marca = document.getElementById("marca").value;
   const selectModelo = document.getElementById("modelo");
+  document.getElementById("error-modelo").innerHTML = "";
   selectModelo.innerHTML = "";
 
   let lista = [];
@@ -49,7 +50,6 @@ export function cargarModelos(marca) {
     selectModelo.appendChild(opcion);
   }
 }
-
 // Pinta cada coche dentro de #lista-coches creando un div por tarjeta
 export function mostrarCoches(coches) {
   const contenedor = document.getElementById("lista-coches");
@@ -67,7 +67,7 @@ export function mostrarCoches(coches) {
   }
 }
 
-// Muestra u oculta un panel usando la clase .oculto del CSS
+// Muestra u oculta un panel usando la clase .oculto del css
 export function cambiarVisibilidad(panel, boton, textoMostrar, textoOcultar) {
   if (panel.classList.contains("oculto")) {
     panel.classList.remove("oculto");
@@ -78,7 +78,7 @@ export function cambiarVisibilidad(panel, boton, textoMostrar, textoOcultar) {
   }
 }
 
-// Calcula y rellena las 3 estadísticas usando concatenación tradicional (+)
+// Calcula y rellena las 3 estadísticas solicitadas
 export function actualizarEstadisticas(coches) {
   const infoTotal = document.getElementById("info-total");
   const infoMaxKm = document.getElementById("info-max-km");
